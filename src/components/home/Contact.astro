@@ -2,11 +2,6 @@
 import Icon from '@/components/ui/Icon.astro';
 import { site, whatsappUrl } from '@/data/site';
 
-interface Props {
-  number: string;
-}
-
-const { number } = Astro.props;
 
 const projectTypes = [
   'Vivienda nueva',
@@ -23,8 +18,7 @@ const projectTypes = [
 <section id="contacto" class="contact section paper-grid border-t border-line" aria-labelledby="contacto-title">
   <div class="shell grid gap-y-16 lg:grid-cols-12 lg:gap-x-8">
     <div class="lg:col-span-5">
-      <p class="tech flex gap-3" data-reveal><span class="text-bronze-ink">{number}</span><span>Contacto</span></p>
-      <h2 id="contacto-title" class="contact-title mt-6" data-reveal>Tu proyecto empieza acá.</h2>
+      <h2 id="contacto-title" class="contact-title" data-reveal>Tu proyecto empieza acá.</h2>
       <p class="lead mt-8 max-w-md" data-reveal>
         Contame qué tenés en mente y conversemos sobre los próximos pasos.
       </p>
@@ -133,7 +127,7 @@ const projectTypes = [
 <style>
   .contact-title {
     font-size: clamp(2.75rem, 0.8rem + 4.6vw, 6rem);
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     line-height: 0.95;
   }
 
@@ -241,7 +235,8 @@ const projectTypes = [
   }
 
   [data-submit][aria-busy='true'] {
-    opacity: 0.7;
+    background: var(--muted);
+    border-color: var(--muted);
     cursor: progress;
   }
 </style>

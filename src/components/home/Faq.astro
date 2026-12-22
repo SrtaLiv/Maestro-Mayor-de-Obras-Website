@@ -3,18 +3,12 @@ import Icon from '@/components/ui/Icon.astro';
 import { faq } from '@/data/content';
 import { whatsappUrl } from '@/data/site';
 
-interface Props {
-  number: string;
-}
-
-const { number } = Astro.props;
 ---
 
 <section id="preguntas" class="section border-t border-line" aria-labelledby="preguntas-title">
   <div class="shell grid gap-y-14 lg:grid-cols-12 lg:gap-x-8">
     <div class="lg:col-span-4">
-      <p class="tech flex gap-3" data-reveal><span class="text-bronze-ink">{number}</span><span>Preguntas frecuentes</span></p>
-      <h2 id="preguntas-title" class="h-section mt-6 max-w-[12ch]" data-reveal>Lo que suelen preguntarme.</h2>
+      <h2 id="preguntas-title" class="h-section max-w-[12ch]" data-reveal>Lo que suelen preguntarme.</h2>
       <p class="mt-6 max-w-sm text-muted" data-reveal>
         ¿Tu duda no está acá?{" "}
         <a href={whatsappUrl()} class="link-line text-ink" target="_blank" rel="noopener">Escribime por WhatsApp</a>.

@@ -2,19 +2,13 @@
 import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/data/site';
 
-interface Props {
-  number: string;
-}
-
-const { number } = Astro.props;
 const { location } = site;
 ---
 
 <section id="ubicacion" class="section border-t border-line" aria-labelledby="ubicacion-title">
   <div class="shell grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
     <div class="lg:col-span-4">
-      <p class="tech flex gap-3" data-reveal><span class="text-bronze-ink">{number}</span><span>Ubicación</span></p>
-      <h2 id="ubicacion-title" class="h-section mt-6" data-reveal>{location.city}</h2>
+      <h2 id="ubicacion-title" class="h-section" data-reveal>{location.city}</h2>
 
       <dl class="mt-10 space-y-6" data-reveal>
         <div>

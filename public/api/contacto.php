@@ -1,4 +1,5 @@
 <?php
+
 // endpoint del formulario de contacto para hosting compartido con php.
 // configurar FORM_TO y FORM_FROM (casilla del propio dominio para evitar spam) antes de publicar.
 // responde siempre json: { "ok": true } solo cuando mail() aceptó el mensaje.
@@ -44,11 +45,21 @@ $tipo = clean('tipo', 60);
 $mensaje = clean('mensaje', 3000);
 
 $errors = [];
-if (mb_strlen($nombre) < 3) $errors[] = 'nombre';
-if (!preg_match('/^[+\d][\d\s().-]{5,}$/', $telefono)) $errors[] = 'telefono';
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'email';
-if ($tipo === '') $errors[] = 'tipo';
-if (mb_strlen($mensaje) < 10) $errors[] = 'mensaje';
+if (mb_strlen($nombre) < 3) {
+    $errors[] = 'nombre';
+}
+if (!preg_match('/^[+\d][\d\s().-]{5,}$/', $telefono)) {
+    $errors[] = 'telefono';
+}
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = 'email';
+}
+if ($tipo === '') {
+    $errors[] = 'tipo';
+}
+if (mb_strlen($mensaje) < 10) {
+    $errors[] = 'mensaje';
+}
 
 if ($errors) {
     respond(422, ['ok' => false, 'error' => 'Revisá los campos marcados.', 'fields' => $errors]);

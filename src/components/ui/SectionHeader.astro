@@ -1,22 +1,15 @@
 ---
-// encabezado editorial: la numeración vive en el margen como referencia de lámina, no como antetítulo
 interface Props {
-  number: string;
-  name: string;
   title: string;
   id: string;
   intro?: string;
 }
 
-const { number, name, title, id, intro } = Astro.props;
+const { title, id, intro } = Astro.props;
 ---
 
-<header class="grid gap-y-6 md:grid-cols-12 md:gap-x-8" data-reveal>
-  <p class="tech flex gap-3 md:col-span-3 md:pt-[0.6em]">
-    <span class="text-bronze-ink">{number}</span>
-    <span>{name}</span>
-  </p>
-  <div class="md:col-span-9">
+<header class="grid md:grid-cols-12 md:gap-x-8" data-reveal>
+  <div class="md:col-span-9 md:col-start-4">
     <h2 id={id} class="h-section max-w-[16ch]">{title}</h2>
     {intro && <p class="lead mt-6 max-w-[42rem] text-muted">{intro}</p>}
     <slot />

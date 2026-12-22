@@ -27,6 +27,7 @@ interface Props {
 const { project, prev, next } = Astro.props;
 
 const facts = [
+  { label: 'Ficha', value: `P-${project.id.padStart(2, '0')}` },
   { label: 'Tipo', value: project.category },
   { label: 'Ubicación', value: project.location },
   { label: 'Año', value: project.year?.toString() },
@@ -63,9 +64,8 @@ const breadcrumb = {
       {project.title}
     </nav>
 
-    <header class="grid gap-y-8 md:grid-cols-12 md:gap-x-8">
-      <p class="tech md:col-span-3 md:pt-[0.6em]">P-{project.id.padStart(2, '0')}</p>
-      <div class="md:col-span-9">
+    <header class="grid md:grid-cols-12 md:gap-x-8">
+      <div class="md:col-span-9 md:col-start-4">
         <h1 class="h-section max-w-[18ch]">{project.title}</h1>
         {project.description && <p class="lead mt-6 max-w-[40rem]">{project.description}</p>}
         <dl class="facts mt-10">

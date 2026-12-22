@@ -10,11 +10,6 @@ import Faq from '@/components/home/Faq.astro';
 import Location from '@/components/home/Location.astro';
 import Contact from '@/components/home/Contact.astro';
 import Lightbox from '@/components/ui/Lightbox.astro';
-import { testimonials } from '@/data/content';
-
-// numeración editorial continua aunque testimonios no se publique
-const offset = testimonials.length > 0 ? 1 : 0;
-const num = (value: number) => String(value + offset).padStart(2, '0');
 ---
 
 <BaseLayout>
@@ -23,10 +18,10 @@ const num = (value: number) => String(value + offset).padStart(2, '0');
   <About />
   <Projects />
   <Process />
-  <Testimonials number="05" />
-  <Faq number={num(5)} />
-  <Location number={num(6)} />
-  <Contact number={num(7)} />
+  <Testimonials />
+  <Faq />
+  <Location />
+  <Contact />
   <Lightbox />
 </BaseLayout>
 

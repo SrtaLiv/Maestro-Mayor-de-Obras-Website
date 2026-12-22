@@ -14,6 +14,9 @@ Reglas que no se negocian:
 - Sin grillas de tarjetas repetidas. Las listas son editoriales: filas, filetes y números al margen.
 - La cuadrícula de fondo solo aparece donde hay "dibujo" (portada, contacto, ubicación), porque ahí funciona como papel milimetrado.
 - Nada de contenido inventado: si falta un dato, el componente no se muestra (ver `CONTENT_PENDING.md`).
+- Sin etiquetas ni antetítulos sobre los títulos ("01 Servicios", "Archivo"). El título habla solo. Los números quedan solo donde marcan una secuencia real (pasos del proceso, lista de servicios, código de ficha P-xx).
+- Sin fondos ni rellenos translúcidos: superficies, rellenos y estados usan colores sólidos. La única excepción son las líneas de 1 px (filetes, cuadrícula de cotas, cruz del cursor) y el fondo del visor de imágenes.
+- Sin colores pastel.
 
 ## Color
 
@@ -29,7 +32,10 @@ Definidos como variables CSS en `src/styles/global.css` y expuestos a Tailwind c
 | `--muted` | `#5E5F5A` | `#A9A69E` | texto secundario |
 | `--bronze` | `#A47C52` | `#C9A47B` | líneas, nodos, cotas, foco |
 | `--bronze-ink` | `#8A6540` | `#C9A47B` | texto en bronce |
-| `--line` / `--line-strong` | grafito 16 % / 38 % | papel 14 % / 34 % | filetes y bordes |
+| `--line` / `--line-strong` | grafito 16 % / 38 % | papel 14 % / 34 % | filetes y bordes (solo líneas) |
+| `--grid` / `--grid-major` | `#ECEBE6` / `#E4E2DE` | `#1C1E1D` / `#242524` | cuadrícula del papel |
+| `--plan-room` | `#EBE8E1` | `#2A2823` | relleno de ambientes en la planta |
+| `--model-face` | `#F7F5F0` | `#242724` | caras de los muros en 3D |
 
 Contraste verificado sobre el fondo:
 
@@ -65,7 +71,7 @@ Escala fluida (variables en `:root`):
 | `--step-3` | 2.4 → 4.5rem | `.h-section` (h2) |
 | `--step-4` | 2.75 → 6rem | h1 de portada |
 
-- Títulos: peso 600, interletrado −0.03em (−0.045em en display) y `text-wrap: balance`.
+- Títulos: peso 600, interletrado −0.03em (−0.04em en display, nunca más cerrado) y `text-wrap: balance`.
 - Cuerpo: interlineado 1.6.
 - Medida máxima de los textos de lectura: unos 40rem.
 
@@ -73,9 +79,7 @@ Escala fluida (variables en `:root`):
 
 - `--gutter: clamp(1.25rem, 4vw, 4rem)` para los márgenes laterales. `.shell` tiene un máximo de 96rem.
 - `--section: clamp(5.5rem, 11vw, 10rem)` de separación vertical entre secciones.
-- Grilla editorial de 12 columnas desde `md`:
-  - el número y nombre de la sección van en las columnas 1–3 (`SectionHeader`);
-  - el contenido va en las columnas 4–12.
+- Grilla editorial de 12 columnas desde `md`: los títulos de sección arrancan en la columna 4 y dejan un margen de lámina a la izquierda.
 - La galería de proyectos es asimétrica a propósito: los anchos y desplazamientos verticales cambian por fila.
 
 ## Componentes
@@ -83,7 +87,7 @@ Escala fluida (variables en `:root`):
 | Componente | Notas |
 | --- | --- |
 | `Header` | fijo; al hacer scroll toma fondo papel y un filete. La navegación completa aparece desde 80rem; debajo, un menú a pantalla completa (Esc cierra, el foco vuelve al botón) |
-| `SectionHeader` | número + nombre en mono al margen, h2, bajada opcional |
+| `SectionHeader` | h2 desde la columna 4 y bajada opcional, sin antetítulo |
 | `.btn-primary` / `.btn-line` | rectángulos de 3rem de alto mínimo; el primario pasa a bronce en hover |
 | `.link-line` | subrayado de 1px que se redibuja en hover |
 | `ProjectCard` | imagen con `<Picture>` (AVIF/WebP), código `P-xx`, título, categoría y si es **render o fotografía** |
@@ -93,7 +97,7 @@ Escala fluida (variables en `:root`):
 | Proceso | línea de lápiz que se dibuja con el scroll, nodos en rombo, un dibujo técnico por paso |
 | `Faq` | `<details>/<summary>` con transición de altura (`interpolate-size`) |
 | `Location` | fachada estática; el mapa de Google solo se carga al hacer clic |
-| `Contact` | campos con filete inferior, errores en línea, estado de envío y confirmación real |
+| `Contact` | campos con filete inferior, errores en línea, estado "Enviando…" con fondo sólido y confirmación real |
 | `FloatingWhatsApp` | rectángulo grafito; aparece al pasar el CTA de la portada y se oculta en Contacto y el pie |
 | `TechDrawing` | ocho dibujos SVG (planta, municipal, asesoramiento, presupuesto, croquis, relevamiento, entrega, fachada) en `currentColor`, con opción de dibujarse al entrar en pantalla |
 

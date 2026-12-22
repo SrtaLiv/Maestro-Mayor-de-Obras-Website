@@ -18,8 +18,8 @@
   --bronze-ink: #8a6540;
   --line: rgb(36 37 34 / 0.16);
   --line-strong: rgb(36 37 34 / 0.38);
-  --grid: rgb(36 37 34 / 0.05);
-  --grid-major: rgb(36 37 34 / 0.09);
+  --grid: #ecebe6;
+  --grid-major: #e4e2de;
   --cta-bg: #242522;
   --cta-ink: #f7f5f0;
   --cta-bg-hover: #8a6540;
@@ -27,8 +27,8 @@
   --plan-thin: rgb(36 37 34 / 0.55);
   --plan-poche: #242522;
   --plan-dim: #8a6540;
-  --plan-room: rgb(164 124 82 / 0.14);
-  --model-face: rgb(247 245 240 / 0.92);
+  --plan-room: #ebe8e1;
+  --model-face: #f7f5f0;
   --model-cap: #242522;
   --model-edge: rgb(36 37 34 / 0.55);
 }
@@ -46,8 +46,8 @@
   --bronze-ink: #c9a47b;
   --line: rgb(245 242 235 / 0.14);
   --line-strong: rgb(245 242 235 / 0.34);
-  --grid: rgb(245 242 235 / 0.035);
-  --grid-major: rgb(245 242 235 / 0.07);
+  --grid: #1c1e1d;
+  --grid-major: #242524;
   --cta-bg: #f5f2eb;
   --cta-ink: #141615;
   --cta-bg-hover: #c9a47b;
@@ -55,8 +55,8 @@
   --plan-thin: rgb(235 230 218 / 0.5);
   --plan-poche: #3a3d39;
   --plan-dim: #c9a47b;
-  --plan-room: rgb(201 164 123 / 0.14);
-  --model-face: rgb(36 39 36 / 0.9);
+  --plan-room: #2a2823;
+  --model-face: #242724;
   --model-cap: #c9a47b;
   --model-edge: rgb(235 230 218 / 0.5);
 }

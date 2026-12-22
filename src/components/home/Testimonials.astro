@@ -3,18 +3,13 @@
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import { testimonials } from '@/data/content';
 
-interface Props {
-  number: string;
-}
-
-const { number } = Astro.props;
 ---
 
 {
   testimonials.length > 0 && (
     <section id="testimonios" class="section border-t border-line" aria-labelledby="testimonios-title">
       <div class="shell">
-        <SectionHeader number={number} name="Testimonios" id="testimonios-title" title="Lo que dicen quienes ya construyeron." />
+        <SectionHeader id="testimonios-title" title="Lo que dicen quienes ya construyeron." />
         <ul class="mt-16 grid gap-x-8 gap-y-16 md:mt-24 lg:grid-cols-12">
           {testimonials.map((item, index) => (
             <li class:list={['lg:col-span-6', { 'lg:col-start-7 lg:mt-24': index % 2 === 1 }]} data-reveal>

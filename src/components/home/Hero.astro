@@ -29,16 +29,16 @@ const model = walls.map((wall, index) => {
 <section id="inicio" class="hero paper-grid" data-hero aria-labelledby="hero-title">
   <div class="hero-inner shell">
     <div class="hero-copy">
-      <p class="signature">
-        <span class="font-semibold text-ink">{site.person}</span>
-        <span class="tech">{site.profession}</span>
-      </p>
-
       <h1 id="hero-title" class="hero-title">
         Todo empieza<br />con un trazo.
       </h1>
 
       <p class="lead mt-6 max-w-[26rem]">Planos y proyectos para darle forma a la casa que imaginás.</p>
+
+      <p class="signature">
+        <span class="font-semibold text-ink">{site.person}</span>
+        <span class="tech">{site.profession}</span>
+      </p>
 
       <div class="mt-9 flex flex-wrap gap-3" data-hero-cta>
         <a href={whatsappUrl()} class="btn btn-primary" target="_blank" rel="noopener">
@@ -108,7 +108,7 @@ const model = walls.map((wall, index) => {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.35rem 0.9rem;
-    margin-bottom: clamp(1.25rem, 3vh, 2rem);
+    margin-top: 1.5rem;
     padding-left: 1rem;
     border-left: 1px solid var(--bronze);
     font-size: 0.9375rem;
@@ -118,7 +118,7 @@ const model = walls.map((wall, index) => {
   .hero-title {
     font-size: var(--step-4);
     font-weight: 600;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     line-height: 0.95;
   }
 
