@@ -1,0 +1,127 @@
+---
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import TechDrawing from '@/components/plan/TechDrawing.astro';
+import { site } from '@/data/site';
+
+// ficha técnica con datos publicados en el sitio actual (ver CONTENT_PENDING.md)
+const sheet = [
+  { label: 'Profesional', value: site.person },
+  { label: 'Título', value: site.profession },
+  { label: 'En la profesión', value: `Desde ${site.since}` },
+  { label: 'Proyectos', value: `${site.projectsCount} proyectos` },
+  { label: 'Zona', value: site.location.coverage },
+  { label: 'Trabaja con', value: site.audiences.join(', ') },
+];
+---
+
+<section id="historia" class="section border-y border-line bg-paper-2" aria-labelledby="historia-title">
+  <div class="shell">
+    <SectionHeader number="02" name="Historia" id="historia-title" title="Experiencia al servicio de tu proyecto." />
+
+    <div class="mt-16 grid gap-12 md:mt-24 lg:grid-cols-12 lg:gap-8">
+      <figure class="portrait lg:col-span-6" data-reveal>
+        <div class="portrait-frame">
+          <span class="crop crop-tl" aria-hidden="true"></span>
+          <span class="crop crop-br" aria-hidden="true"></span>
+          <TechDrawing name="elevation" draw class="portrait-drawing" />
+        </div>
+        <figcaption class="tech mt-3">Fachada · lámina ilustrativa</figcaption>
+      </figure>
+
+      <div class="lg:col-span-5 lg:col-start-8">
+        <p class="quote" data-reveal>
+          Todo empieza con un trazo. Y antes del trazo, una conversación.
+        </p>
+
+        <div class="mt-10 space-y-5 text-ink-2" data-reveal>
+          <p>
+            Soy {site.person}, {site.profession.toLowerCase()} en {site.location.city}. Me especializo en proyectos de
+            construcción, planos municipales, dirección técnica y asesoramiento para obras nuevas, ampliaciones y reformas.
+          </p>
+          <p>
+            Desarrollo planos y proyectos en {site.location.coverage.toLowerCase().replace('olavarría', 'Olavarría')}, con
+            experiencia en viviendas, locales comerciales, edificios y obras para inversionistas.
+          </p>
+          <p>El asesoramiento es personalizado: hablás directamente conmigo desde la primera consulta.</p>
+        </div>
+
+        <dl class="sheet mt-12" data-reveal>
+          {
+            sheet.map((row) => (
+              <div class="sheet-row">
+                <dt class="tech">{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portrait-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3.4;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  .crop {
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-color: var(--bronze);
+    border-style: solid;
+  }
+
+  .crop-tl {
+    top: 0.75rem;
+    left: 0.75rem;
+    border-width: 1px 0 0 1px;
+  }
+
+  .crop-br {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    border-width: 0 1px 1px 0;
+  }
+
+  .portrait :global(.portrait-drawing) {
+    width: 100%;
+  }
+
+  .quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
+    line-height: 1.12;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .sheet {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .sheet-row {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 2fr) 5fr;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sheet-row dt {
+    padding-top: 0.2em;
+  }
+
+  .sheet-row dd {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

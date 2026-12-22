@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TechDrawing from '@/components/plan/TechDrawing.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página que buscás no existe.">
+  <section class="shell grid min-h-[80svh] items-center gap-12 pt-[calc(var(--header-h)+3rem)] pb-20 md:grid-cols-12">
+    <div class="md:col-span-6">
+      <p class="tech">Error 404 · lámina inexistente</p>
+      <h1 class="h-section mt-6">Este plano no está en el archivo.</h1>
+      <p class="lead mt-6 text-muted">Puede que el enlace haya cambiado. Volvé al inicio o mirá los proyectos.</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/" class="btn btn-primary">Ir al inicio</a>
+        <a href="/proyectos/" class="btn btn-line">Ver proyectos</a>
+      </div>
+    </div>
+    <div class="text-ink-2 md:col-span-5 md:col-start-8">
+      <TechDrawing name="survey" />
+    </div>
+  </section>
+</BaseLayout>

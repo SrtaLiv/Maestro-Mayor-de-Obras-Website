@@ -1,0 +1,207 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import Compare from '@/components/ui/Compare.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { kindLabel, projectImage, projects, type Project } from '@/data/projects';
+import { site, whatsappUrl } from '@/data/site';
+
+export const getStaticPaths = (() =>
+  projects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prev: projects[(index - 1 + projects.length) % projects.length],
+      next: projects[(index + 1) % projects.length],
+    },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+  prev: Project;
+  next: Project;
+}
+
+const { project, prev, next } = Astro.props;
+
+const facts = [
+  { label: 'Tipo', value: project.category },
+  { label: 'Ubicación', value: project.location },
+  { label: 'Año', value: project.year?.toString() },
+  { label: 'Superficie', value: project.surface },
+  { label: 'Intervención', value: project.intervention },
+].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
+
+const images = await Promise.all(
+  project.images.map(async (image) => {
+    const src = projectImage(image.file);
+    const large = await getImage({ src, width: Math.min(src.width, 2000), format: 'webp' });
+    return { ...image, src, large: large.src };
+  }),
+);
+
+const message = `Hola Marcelo, vi el proyecto "${project.title}" en tu página web y me gustaría consultarte por uno propio.`;
+const description = `${project.title}: ${project.category.toLowerCase()} de ${site.person}, Maestro Mayor de Obras en ${site.location.city}.`;
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Proyectos', item: `${site.url}/proyectos/` },
+    { '@type': 'ListItem', position: 3, name: project.title, item: `${site.url}/proyecto/${project.id}/` },
+  ],
+};
+---
+
+<BaseLayout title={project.title} description={project.description ?? description} image={project.images[0].file} jsonLd={[breadcrumb]}>
+  <article class="shell pt-[calc(var(--header-h)+4rem)] pb-[var(--section)]">
+    <nav aria-label="Ruta" class="tech mb-10 flex flex-wrap gap-x-2">
+      <a href="/" class="link-line">Inicio</a> <span aria-hidden="true">/</span>
+      <a href="/proyectos/" class="link-line">Proyectos</a> <span aria-hidden="true">/</span>
+      {project.title}
+    </nav>
+
+    <header class="grid gap-y-8 md:grid-cols-12 md:gap-x-8">
+      <p class="tech md:col-span-3 md:pt-[0.6em]">P-{project.id.padStart(2, '0')}</p>
+      <div class="md:col-span-9">
+        <h1 class="h-section max-w-[18ch]">{project.title}</h1>
+        {project.description && <p class="lead mt-6 max-w-[40rem]">{project.description}</p>}
+        <dl class="facts mt-10">
+          {
+            facts.map((fact) => (
+              <div class="fact">
+                <dt class="tech">{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </header>
+
+    <div class="gallery mt-16">
+      {
+        images.map((image, index) => (
+          <figure class:list={['gallery-item', { 'is-lead': index === 0 }]}>
+            <button
+              type="button"
+              class="block w-full cursor-zoom-in"
+              data-lightbox="ficha"
+              data-src={image.large}
+              data-alt={image.alt}
+              data-caption={`${project.title}${image.kind ? ` · ${kindLabel[image.kind]}` : ''}`}
+              aria-label={`Ampliar imagen ${index + 1} de ${images.length}`}
+            >
+              <Picture
+                src={image.src}
+                alt={image.alt}
+                widths={[640, 1000, 1400, 2000].filter((width) => width <= image.src.width)}
+                sizes={index === 0 ? '100vw' : '(min-width: 64rem) 50vw, 100vw'}
+                formats={['avif', 'webp']}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : 'auto'}
+                class="gallery-img"
+              />
+            </button>
+            {image.kind && <figcaption class="tech mt-3">{kindLabel[image.kind]}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+
+    {
+      project.compare && (
+        <div class="mt-16">
+          <Compare {...project.compare} alt={project.title} />
+        </div>
+      )
+    }
+
+    <aside class="mt-20 grid gap-8 border-y border-line py-12 md:grid-cols-12 md:items-center md:gap-x-8">
+      <p class="text-[var(--step-2)] leading-tight font-semibold tracking-tight text-ink md:col-span-7">
+        ¿Te imaginás algo parecido para tu casa o tu terreno?
+      </p>
+      <div class="md:col-span-5 md:justify-self-end">
+        <a href={whatsappUrl(message)} class="btn btn-primary" target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={20} />
+          Consultar por este proyecto
+        </a>
+      </div>
+    </aside>
+
+    <nav class="mt-12 grid grid-cols-2 gap-6" aria-label="Otros proyectos">
+      <a href={`/proyecto/${prev.id}/`} class="pager">
+        <span class="tech">Anterior</span>
+        <span class="pager-title">{prev.title}</span>
+      </a>
+      <a href={`/proyecto/${next.id}/`} class="pager text-right">
+        <span class="tech">Siguiente</span>
+        <span class="pager-title">{next.title}</span>
+      </a>
+    </nav>
+  </article>
+  <Lightbox />
+</BaseLayout>
+
+<style>
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .fact dd {
+    margin-top: 0.25rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .gallery {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 64rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-item.is-lead {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .gallery-item :global(picture) {
+    display: block;
+  }
+
+  .gallery-item :global(.gallery-img) {
+    width: 100%;
+    max-height: 85svh;
+    object-fit: contain;
+    background: var(--paper-2);
+  }
+
+  .pager {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .pager-title {
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .pager:hover .pager-title {
+    color: var(--bronze-ink);
+  }
+</style>

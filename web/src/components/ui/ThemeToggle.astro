@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Activar modo oscuro">
+  <Icon name="moon" size={20} class="icon-moon" />
+  <Icon name="sun" size={20} class="icon-sun" />
+</button>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--ink);
+    border-radius: 2px;
+    transition: color 0.3s;
+  }
+
+  .theme-toggle:hover {
+    color: var(--bronze-ink);
+  }
+
+  .theme-toggle :global(svg) {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.4s var(--ease-out-quart),
+      transform 0.6s var(--ease-out-expo);
+  }
+
+  .theme-toggle :global(.icon-sun) {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+
+  :global([data-theme='dark']) .theme-toggle :global(.icon-sun) {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global([data-theme='dark']) .theme-toggle :global(.icon-moon) {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+  }
+</style>

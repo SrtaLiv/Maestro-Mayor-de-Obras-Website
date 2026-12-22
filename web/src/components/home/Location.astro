@@ -1,0 +1,116 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+const { location } = site;
+---
+
+<section id="ubicacion" class="section border-t border-line" aria-labelledby="ubicacion-title">
+  <div class="shell grid gap-y-12 lg:grid-cols-12 lg:gap-x-8">
+    <div class="lg:col-span-4">
+      <p class="tech flex gap-3" data-reveal><span class="text-bronze-ink">{number}</span><span>Ubicación</span></p>
+      <h2 id="ubicacion-title" class="h-section mt-6" data-reveal>{location.city}</h2>
+
+      <dl class="mt-10 space-y-6" data-reveal>
+        <div>
+          <dt class="tech">Zona de trabajo</dt>
+          <dd class="mt-1 text-ink">{location.coverage}, provincia de {location.region}</dd>
+        </div>
+        {
+          location.showStreet && (
+            <div>
+              <dt class="tech">Dirección</dt>
+              <dd class="mt-1 text-ink">
+                {location.street}, {location.city}
+              </dd>
+            </div>
+          )
+        }
+        {
+          location.hours && (
+            <div>
+              <dt class="tech">Horarios</dt>
+              <dd class="mt-1 text-ink">{location.hours}</dd>
+            </div>
+          )
+        }
+      </dl>
+
+      {
+        location.showStreet && (
+          <a href={location.mapLink} class="link-line mt-8 inline-block text-ink" target="_blank" rel="noopener">
+            Abrir en Google Maps
+          </a>
+        )
+      }
+    </div>
+
+    {
+      location.showStreet && (
+        <div class="map paper-grid lg:col-span-7 lg:col-start-6" data-map data-src={location.mapEmbed} data-reveal>
+          <div class="map-facade">
+            <span class="map-pin" aria-hidden="true">
+              <Icon name="pin" size={28} />
+            </span>
+            <p class="tech">
+              {location.street} · {location.city}
+            </p>
+            <button type="button" class="btn btn-line" data-map-load>
+              Cargar mapa interactivo
+            </button>
+            <p class="tech max-w-xs text-center">El mapa se carga desde Google solo si lo pedís.</p>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .map {
+    position: relative;
+    min-height: 22rem;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .map-facade {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .map-pin {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid var(--bronze);
+    border-radius: 50%;
+    color: var(--bronze-ink);
+    background: var(--paper);
+  }
+
+  .map :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  :global([data-theme='dark']) .map :global(iframe) {
+    filter: invert(0.9) hue-rotate(180deg) saturate(0.6);
+  }
+</style>

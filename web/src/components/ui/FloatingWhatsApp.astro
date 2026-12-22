@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { whatsappMessages, whatsappUrl } from '@/data/site';
+---
+
+<a
+  href={whatsappUrl(whatsappMessages.floating)}
+  class="floating-wa"
+  target="_blank"
+  rel="noopener"
+  aria-label="Escribir por WhatsApp"
+  data-floating-wa
+>
+  <Icon name="whatsapp" size={22} />
+  <span class="floating-wa-label">WhatsApp</span>
+</a>
+
+<style>
+  .floating-wa {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 0.9rem;
+    border-radius: 2px;
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    transition:
+      opacity 0.4s var(--ease-out-quart),
+      transform 0.5s var(--ease-out-expo),
+      background-color 0.3s;
+  }
+
+  .floating-wa:hover {
+    background: var(--cta-bg-hover);
+  }
+
+  /* aparece cuando el cta del hero deja de verse */
+  :global(.js) .floating-wa:not([data-visible]) {
+    opacity: 0;
+    transform: translateY(1rem);
+    pointer-events: none;
+  }
+
+  @media (max-width: 40rem) {
+    .floating-wa-label {
+      display: none;
+    }
+  }
+</style>

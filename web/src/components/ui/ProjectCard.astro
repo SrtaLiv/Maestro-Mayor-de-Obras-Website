@@ -1,0 +1,145 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { kindLabel, projectImage, type Project } from '@/data/projects';
+
+interface Props {
+  project: Project;
+  imageIndex?: number;
+  ratio?: string;
+  sizes?: string;
+  group?: string;
+  eager?: boolean;
+  headingLevel?: 'h3' | 'h2';
+  class?: string;
+}
+
+const {
+  project,
+  imageIndex = 0,
+  ratio = '4 / 3',
+  sizes = '(min-width: 64rem) 50vw, 100vw',
+  group,
+  eager = false,
+  headingLevel = 'h3',
+  class: className,
+} = Astro.props;
+
+const image = project.images[imageIndex] ?? project.images[0];
+const src = projectImage(image.file);
+const large = group ? await getImage({ src, width: Math.min(src.width, 2000), format: 'webp' }) : undefined;
+const meta = [project.category, image.kind ? kindLabel[image.kind] : undefined].filter(Boolean).join(' · ');
+const Heading = headingLevel;
+const href = `/proyecto/${project.id}/`;
+---
+
+<article class:list={['project-card', className]} data-reveal>
+  <div class="card-media" style={`aspect-ratio:${ratio}`}>
+    {
+      group ? (
+        <button
+          type="button"
+          class="card-zoom"
+          data-lightbox={group}
+          data-src={large?.src}
+          data-alt={image.alt}
+          data-caption={`${project.title} · ${meta}`}
+          data-href={href}
+          aria-label={`Ampliar imagen: ${project.title}`}
+        >
+          <Picture
+            src={src}
+            alt={image.alt}
+            widths={[480, 800, 1200, 1600].filter((width) => width <= src.width)}
+            sizes={sizes}
+            formats={['avif', 'webp']}
+            loading={eager ? 'eager' : 'lazy'}
+            class="card-img"
+          />
+        </button>
+      ) : (
+        <a href={href} tabindex="-1" aria-hidden="true">
+          <Picture
+            src={src}
+            alt=""
+            widths={[480, 800, 1200].filter((width) => width <= src.width)}
+            sizes={sizes}
+            formats={['avif', 'webp']}
+            loading={eager ? 'eager' : 'lazy'}
+            class="card-img"
+          />
+        </a>
+      )
+    }
+  </div>
+  <div class="card-caption">
+    <span class="tech">P-{project.id.padStart(2, '0')}</span>
+    <div>
+      <Heading class="card-title"><a href={href} class="card-link">{project.title}</a></Heading>
+      <p class="tech mt-1">{meta}</p>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card-media {
+    position: relative;
+    overflow: hidden;
+    background: var(--concrete);
+  }
+
+  .card-media > :global(*) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-media :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-zoom {
+    cursor: zoom-in;
+  }
+
+  .card-media :global(.card-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s var(--ease-out-expo);
+  }
+
+  /* zoom sutil de revelado al entrar en pantalla */
+  :global(.js) .project-card:not(.is-in) .card-media :global(.card-img) {
+    transform: scale(1.08);
+  }
+
+  .card-caption {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+  }
+
+  .card-caption > .tech {
+    padding-top: 0.3em;
+  }
+
+  .card-title {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .card-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out-quart);
+  }
+
+  .card-link:hover,
+  .card-link:focus-visible {
+    background-size: 100% 1px;
+  }
+</style>

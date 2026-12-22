@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { categories, projects } from '@/data/projects';
+import { site, whatsappMessages, whatsappUrl } from '@/data/site';
+
+const used = categories.filter((category) => projects.some((project) => project.category === category));
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Proyectos', item: `${site.url}/proyectos/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Proyectos"
+  description={`Archivo de ${projects.length} proyectos de ${site.person}, Maestro Mayor de Obras en Olavarría: viviendas, edificios de departamentos, locales y obras institucionales.`}
+  jsonLd={[breadcrumb]}
+>
+  <section class="shell pt-[calc(var(--header-h)+4rem)] pb-[var(--section)]">
+    <nav aria-label="Ruta" class="tech mb-10 flex flex-wrap gap-x-2">
+      <a href="/" class="link-line">Inicio</a> <span aria-hidden="true">/</span> Proyectos
+    </nav>
+
+    <div class="grid gap-y-8 md:grid-cols-12 md:gap-x-8">
+      <p class="tech md:col-span-3 md:pt-[0.6em]">Archivo · {projects.length} proyectos</p>
+      <div class="md:col-span-9">
+        <h1 class="h-section max-w-[14ch]">Del plano a la realidad.</h1>
+        <p class="lead mt-6 max-w-[40rem] text-muted">
+          Viviendas, edificios, locales y obras institucionales. Las imágenes indican si se trata de un render o de una
+          fotografía de la obra.
+        </p>
+      </div>
+    </div>
+
+    <div class="filters mt-14" role="group" aria-label="Filtrar por tipo de proyecto" data-filters hidden>
+      <button type="button" class="filter" aria-pressed="true" data-filter="todos">Todos</button>
+      {
+        used.map((category) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={category}>
+            {category}
+          </button>
+        ))
+      }
+    </div>
+    <p class="tech mt-6" aria-live="polite" data-filter-count></p>
+
+    <div class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3" data-archive>
+      {
+        projects.map((project, index) => (
+          <div data-category={project.category}>
+            <ProjectCard project={project} ratio="4 / 3" sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 100vw" group="archivo" eager={index < 3} headingLevel="h2" />
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-20 flex flex-col gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between">
+      <p class="text-[var(--step-2)] leading-tight font-semibold tracking-tight text-ink">¿Querés empezar el tuyo?</p>
+      <a href={whatsappUrl(whatsappMessages.projects)} class="btn btn-primary" target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} />
+        Consultar por WhatsApp
+      </a>
+    </div>
+  </section>
+  <Lightbox />
+</BaseLayout>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  const items = document.querySelectorAll<HTMLElement>('[data-archive] > [data-category]');
+  const count = document.querySelector<HTMLElement>('[data-filter-count]');
+
+  if (filters && count) {
+    filters.hidden = false;
+    const apply = (category: string) => {
+      let visible = 0;
+      items.forEach((item) => {
+        const show = category === 'todos' || item.dataset.category === category;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      filters.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+      });
+      count.textContent = `${visible} ${visible === 1 ? 'proyecto' : 'proyectos'}`;
+    };
+
+    filters.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-filter]');
+      if (button?.dataset.filter) apply(button.dataset.filter);
+    });
+    apply('todos');
+  }
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 39.99rem) {
+    .filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .filter {
+      flex: none;
+    }
+  }
+
+  .filter {
+    white-space: nowrap;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+
+  .filter:hover {
+    border-color: var(--ink);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  [data-archive] > [hidden] {
+    display: none;
+  }
+</style>

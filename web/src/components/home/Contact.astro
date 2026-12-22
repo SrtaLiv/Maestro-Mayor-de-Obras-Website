@@ -1,0 +1,247 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { site, whatsappUrl } from '@/data/site';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+
+const projectTypes = [
+  'Vivienda nueva',
+  'Ampliación',
+  'Reforma',
+  'Planos municipales',
+  'Dirección de obra',
+  'Asesoramiento técnico',
+  'Proyecto para inversión',
+  'Otro',
+];
+---
+
+<section id="contacto" class="contact section paper-grid border-t border-line" aria-labelledby="contacto-title">
+  <div class="shell grid gap-y-16 lg:grid-cols-12 lg:gap-x-8">
+    <div class="lg:col-span-5">
+      <p class="tech flex gap-3" data-reveal><span class="text-bronze-ink">{number}</span><span>Contacto</span></p>
+      <h2 id="contacto-title" class="contact-title mt-6" data-reveal>Tu proyecto empieza acá.</h2>
+      <p class="lead mt-8 max-w-md" data-reveal>
+        Contame qué tenés en mente y conversemos sobre los próximos pasos.
+      </p>
+
+      <div class="mt-10 flex flex-col items-start gap-6" data-reveal>
+        <a href={whatsappUrl()} class="btn btn-primary btn-xl" target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={22} />
+          Escribime por WhatsApp
+        </a>
+        <ul class="space-y-3">
+          <li>
+            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 text-ink hover:text-bronze-ink">
+              <Icon name="mail" size={20} />
+              <span class="break-all">{site.email}</span>
+            </a>
+          </li>
+          <li class="tech">WhatsApp {site.phone.display}</li>
+          {
+            site.social.map((item) => (
+              <li>
+                <a href={item.href} class="link-line text-ink" target="_blank" rel="noopener">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <form
+      class="form lg:col-span-6 lg:col-start-7"
+      action={site.formEndpoint}
+      method="post"
+      novalidate
+      data-contact-form
+      aria-describedby="form-nota"
+    >
+      <p class="tech mb-8">Formulario de consulta · los campos con * son obligatorios</p>
+
+      <div class="grid gap-x-6 gap-y-7 sm:grid-cols-2">
+        <div class="field sm:col-span-2">
+          <label for="nombre">Nombre y apellido *</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="3" maxlength="120" aria-describedby="nombre-error" />
+          <p class="field-error" id="nombre-error" data-error-for="nombre"></p>
+        </div>
+
+        <div class="field">
+          <label for="telefono">Teléfono *</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" aria-describedby="telefono-error" />
+          <p class="field-error" id="telefono-error" data-error-for="telefono"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="email-error" />
+          <p class="field-error" id="email-error" data-error-for="email"></p>
+        </div>
+
+        <div class="field">
+          <label for="localidad">Localidad</label>
+          <input id="localidad" name="localidad" type="text" autocomplete="address-level2" maxlength="120" aria-describedby="localidad-error" />
+          <p class="field-error" id="localidad-error" data-error-for="localidad"></p>
+        </div>
+
+        <div class="field">
+          <label for="tipo">Tipo de proyecto *</label>
+          <select id="tipo" name="tipo" required aria-describedby="tipo-error">
+            <option value="">Elegí una opción</option>
+            {projectTypes.map((type) => <option value={type}>{type}</option>)}
+          </select>
+          <p class="field-error" id="tipo-error" data-error-for="tipo"></p>
+        </div>
+
+        <div class="field sm:col-span-2">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" maxlength="3000" aria-describedby="mensaje-error"></textarea>
+          <p class="field-error" id="mensaje-error" data-error-for="mensaje"></p>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="empresa">No completar</label>
+          <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="inicio" value="" data-form-start />
+      </div>
+
+      <div class="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <button type="submit" class="btn btn-primary" data-submit>
+          <span data-submit-label>Enviar consulta</span>
+          <Icon name="arrow" size={18} />
+        </button>
+        <p id="form-nota" class="tech max-w-xs">Uso tus datos solo para responder esta consulta.</p>
+      </div>
+
+      <div class="form-status" role="status" aria-live="polite" data-form-status hidden></div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { setupContactForm } from '@/scripts/contact-form';
+  setupContactForm();
+</script>
+
+<style>
+  .contact-title {
+    font-size: clamp(2.75rem, 0.8rem + 4.6vw, 6rem);
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  .btn-xl {
+    min-height: 3.75rem;
+    padding-inline: 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .form {
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .field label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.1rem;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    transition: border-color 0.3s;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 12px) 55%,
+      calc(100% - 7px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  .field select option {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--bronze);
+    box-shadow: 0 1px 0 var(--bronze);
+  }
+
+  .field [aria-invalid='true'] {
+    border-bottom-color: #b3261e;
+  }
+
+  :global([data-theme='dark']) .field [aria-invalid='true'] {
+    border-bottom-color: #f2b8b5;
+  }
+
+  .field-error {
+    min-height: 1.25rem;
+    font-size: 0.875rem;
+    color: #b3261e;
+  }
+
+  :global([data-theme='dark']) .field-error {
+    color: #f2b8b5;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-status {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line-strong);
+  }
+
+  .form-status[data-state='ok'] {
+    border-color: var(--bronze);
+  }
+
+  [data-submit][aria-busy='true'] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+</style>

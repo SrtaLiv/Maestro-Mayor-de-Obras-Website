@@ -1,0 +1,20 @@
+---
+// logotipo original (png del cliente) usado como máscara para tomar el color de cada modo sin redibujarlo
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<span class:list={['logo', className]} role="img" aria-label="Planos y Proyectos, logotipo MAT"></span>
+
+<style>
+  .logo {
+    display: inline-block;
+    aspect-ratio: 167 / 74;
+    background-color: currentColor;
+    -webkit-mask: url('/brand/logo-mat.png') center / contain no-repeat;
+    mask: url('/brand/logo-mat.png') center / contain no-repeat;
+  }
+</style>

@@ -1,0 +1,316 @@
+---
+// dibujo de la planta conceptual. cada trazo lleva su demora (--d) y duración (--t) para dibujarse
+// en orden lógico: ejes, muros exteriores, muros interiores, relleno, aberturas, puertas, equipamiento, cotas.
+import { axes, dimensions, doors, furniture, meters, plan, roomArea, rooms, walls, windows } from '@/data/plan';
+
+const vb = plan.viewBox;
+const exterior = walls.filter((wall) => wall.exterior);
+const interior = walls.filter((wall) => !wall.exterior);
+const timing = (delay: number, duration = 0.7) => `--d:${delay.toFixed(2)}s;--t:${duration}s`;
+const tick = (x: number, y: number) => `M${x - 9} ${y + 9}L${x + 9} ${y - 9}`;
+---
+
+<svg
+  class="plan"
+  viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
+  role="img"
+  aria-labelledby="plan-title plan-desc"
+  data-plan
+>
+  <title id="plan-title">Planta ilustrativa de una vivienda</title>
+  <desc id="plan-desc">
+    Dibujo conceptual, no corresponde a una obra realizada. Vivienda de una planta de 12 por 8 metros con estar
+    comedor, cocina, dos dormitorios y baño, con muros, aberturas, mobiliario, ejes y cotas.
+  </desc>
+
+  <g class="axes">
+    {
+      axes.vertical.map((axis, index) => (
+        <g class="fade" style={timing(0.2 + index * 0.06)}>
+          <line x1={axis.at} y1={-150} x2={axis.at} y2={plan.depth + 70} />
+          <circle cx={axis.at} cy={-172} r={22} />
+          <text x={axis.at} y={-164} text-anchor="middle">{axis.id}</text>
+        </g>
+      ))
+    }
+    {
+      axes.horizontal.map((axis, index) => (
+        <g class="fade" style={timing(0.44 + index * 0.06)}>
+          <line x1={-150} y1={axis.at} x2={plan.width + 70} y2={axis.at} />
+          <circle cx={-172} cy={axis.at} r={22} />
+          <text x={-172} y={axis.at + 8} text-anchor="middle">{axis.id}</text>
+        </g>
+      ))
+    }
+  </g>
+
+  <g class="rooms">
+    {
+      rooms.map((room) => (
+        <g class="room" data-room={room.id}>
+          <rect x={room.x} y={room.y} width={room.w} height={room.h} />
+          <g class="labels">
+            <text class="room-name fade" x={room.label[0]} y={room.label[1]} text-anchor="middle" style={timing(3.1)}>
+              {room.name.toUpperCase()}
+            </text>
+            <text class="room-area fade" x={room.label[0]} y={room.label[1] + 28} text-anchor="middle" style={timing(3.2)}>
+              {meters(room.w)} × {meters(room.h)}
+            </text>
+            <text class="room-area fade" x={room.label[0]} y={room.label[1] + 54} text-anchor="middle" style={timing(3.25)}>
+              {roomArea(room)} m²
+            </text>
+          </g>
+        </g>
+      ))
+    }
+  </g>
+
+  <g class="furniture">
+    {
+      furniture.map((shape, index) => {
+        const style = timing(2.45 + index * 0.018, 0.6);
+        if (shape.t === 'rect') return <rect class="d" pathLength="1" x={shape.x} y={shape.y} width={shape.w} height={shape.h} rx={shape.r ?? 0} style={style} />;
+        if (shape.t === 'circle') return <circle class="d" pathLength="1" cx={shape.cx} cy={shape.cy} r={shape.r} style={style} />;
+        if (shape.t === 'ellipse') return <ellipse class="d" pathLength="1" cx={shape.cx} cy={shape.cy} rx={shape.rx} ry={shape.ry} style={style} />;
+        return <line class="d" pathLength="1" x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} style={style} />;
+      })
+    }
+  </g>
+
+  <g class="walls">
+    {
+      exterior.map((wall, index) => (
+        <rect class="d" pathLength="1" x={wall.x} y={wall.y} width={wall.w} height={wall.h} style={timing(0.7 + index * 0.08, 0.55)} />
+      ))
+    }
+    {
+      interior.map((wall, index) => (
+        <rect class="d" pathLength="1" x={wall.x} y={wall.y} width={wall.w} height={wall.h} style={timing(1.5 + index * 0.06, 0.5)} />
+      ))
+    }
+  </g>
+
+  <g class="poche fade-fill" style={timing(2.05, 0.8)}>
+    {walls.map((wall) => <rect x={wall.x} y={wall.y} width={wall.w} height={wall.h} />)}
+  </g>
+
+  <g class="openings">
+    {
+      windows.map((win, index) => {
+        const horizontal = win.w > win.h;
+        const style = timing(2.15 + index * 0.05, 0.5);
+        return (
+          <g>
+            <rect class="d" pathLength="1" x={win.x} y={win.y} width={win.w} height={win.h} style={style} />
+            {horizontal ? (
+              <line class="d" pathLength="1" x1={win.x} y1={win.y + win.h / 2} x2={win.x + win.w} y2={win.y + win.h / 2} style={style} />
+            ) : (
+              <line class="d" pathLength="1" x1={win.x + win.w / 2} y1={win.y} x2={win.x + win.w / 2} y2={win.y + win.h} style={style} />
+            )}
+          </g>
+        );
+      })
+    }
+    {
+      doors.map((door, index) => {
+        const [hx, hy] = door.hinge;
+        const [cx, cy] = door.closed;
+        const [ox, oy] = door.open;
+        const radius = Math.hypot(cx - hx, cy - hy);
+        const style = timing(2.3 + index * 0.08, 0.6);
+        return (
+          <g>
+            <line class="d leaf" pathLength="1" x1={hx} y1={hy} x2={ox} y2={oy} style={style} />
+            <path class="d swing" pathLength="1" d={`M${cx} ${cy}A${radius} ${radius} 0 0 ${door.sweep} ${ox} ${oy}`} style={style} />
+          </g>
+        );
+      })
+    }
+  </g>
+
+  <g class="dims">
+    {
+      dimensions.top.map((dim, index) => {
+        const y = -dim.offset;
+        const style = timing(2.9 + index * 0.08, 0.6);
+        return (
+          <g>
+            <line class="d" pathLength="1" x1={dim.from} y1={y} x2={dim.to} y2={y} style={style} />
+            <path class="d" pathLength="1" d={`${tick(dim.from, y)}${tick(dim.to, y)}`} style={style} />
+            <text class="fade" x={(dim.from + dim.to) / 2} y={y - 12} text-anchor="middle" style={timing(3.1)}>
+              {meters(dim.to - dim.from)}
+            </text>
+          </g>
+        );
+      })
+    }
+    {
+      dimensions.left.map((dim, index) => {
+        const x = -dim.offset;
+        const style = timing(3.0 + index * 0.08, 0.6);
+        const mid = (dim.from + dim.to) / 2;
+        return (
+          <g>
+            <line class="d" pathLength="1" x1={x} y1={dim.from} x2={x} y2={dim.to} style={style} />
+            <path class="d" pathLength="1" d={`${tick(x, dim.from)}${tick(x, dim.to)}`} style={style} />
+            <text class="fade" x={x - 12} y={mid} text-anchor="middle" transform={`rotate(-90 ${x - 12} ${mid})`} style={timing(3.2)}>
+              {meters(dim.to - dim.from)}
+            </text>
+          </g>
+        );
+      })
+    }
+  </g>
+
+  <g class="sheet-wrap">
+  <g class="sheet fade" style={timing(3.3)}>
+    <g transform={`translate(${plan.width + 60} ${-175})`}>
+      <circle r={30} />
+      <path d="M0 -26L12 16L0 8L-12 16Z" class="north" />
+      <text y={60} text-anchor="middle">N</text>
+    </g>
+    <g transform={`translate(0 ${plan.depth + 105})`}>
+      <path d="M0 0H300M0 -8V8M100 -8V8M200 -8V8M300 -8V8" />
+      <rect x={0} y={-4} width={100} height={8} class="solid" />
+      <rect x={200} y={-4} width={100} height={8} class="solid" />
+      <text x={0} y={34}>0</text>
+      <text x={300} y={34} text-anchor="end">3 m</text>
+    </g>
+    <text x={plan.width} y={plan.depth + 112} text-anchor="end" class="sheet-title">PLANTA · ILUSTRACIÓN CONCEPTUAL · ESC 1:100</text>
+  </g>
+  </g>
+</svg>
+
+<style>
+  .plan {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-mono);
+  }
+
+  .plan :global(*) {
+    vector-effect: none;
+  }
+
+  .axes line {
+    stroke: var(--plan-dim);
+    stroke-width: 1.4;
+    stroke-dasharray: 26 10 4 10;
+    opacity: 0.7;
+  }
+
+  .axes circle {
+    fill: var(--paper);
+    stroke: var(--plan-dim);
+    stroke-width: 1.6;
+  }
+
+  .axes text,
+  .dims text,
+  .sheet text {
+    fill: var(--plan-dim);
+    font-size: 24px;
+    letter-spacing: 0.04em;
+  }
+
+  .sheet-title {
+    font-size: 20px !important;
+  }
+
+  .rooms rect {
+    fill: transparent;
+    transition: fill 0.5s var(--ease-out-quart);
+  }
+
+  .room:hover rect,
+  .room[data-active] rect {
+    fill: var(--plan-room);
+  }
+
+  .room-name {
+    fill: var(--plan-line);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .room-area {
+    fill: var(--plan-thin);
+    font-size: 18px;
+  }
+
+  .furniture * {
+    fill: none;
+    stroke: var(--plan-thin);
+    stroke-width: 1.6;
+  }
+
+  .poche rect {
+    fill: var(--plan-poche);
+  }
+
+  .walls rect {
+    fill: none;
+    stroke: var(--plan-line);
+    stroke-width: 5;
+  }
+
+  .openings * {
+    fill: none;
+    stroke: var(--plan-line);
+    stroke-width: 1.8;
+  }
+
+  .openings .swing {
+    stroke: var(--plan-thin);
+    stroke-width: 1.4;
+  }
+
+  .dims line,
+  .dims path {
+    stroke: var(--plan-dim);
+    stroke-width: 1.4;
+  }
+
+  .sheet circle,
+  .sheet path {
+    fill: none;
+    stroke: var(--plan-dim);
+    stroke-width: 1.6;
+  }
+
+  .sheet .north,
+  .sheet .solid {
+    fill: var(--plan-dim);
+    stroke: none;
+  }
+
+  /* dibujo progresivo: solo con js y sin preferencia de movimiento reducido */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .plan .d {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw var(--t) cubic-bezier(0.65, 0, 0.35, 1) var(--d) forwards;
+    }
+
+    :global(.js) .plan .fade,
+    :global(.js) .plan .fade-fill {
+      opacity: 0;
+      animation: appear 0.9s var(--ease-out-quart) var(--d) forwards;
+    }
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes appear {
+    to {
+      opacity: 1;
+    }
+  }
+</style>

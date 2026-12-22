@@ -1,0 +1,269 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* modo claro: lámina sobre papel */
+:root {
+  color-scheme: light;
+  --paper: #f7f5f0;
+  --paper-2: #efece5;
+  --concrete: #d6d3cc;
+  --ink: #151615;
+  --ink-2: #242522;
+  --muted: #5e5f5a;
+  --bronze: #a47c52;
+  --bronze-ink: #8a6540;
+  --line: rgb(36 37 34 / 0.16);
+  --line-strong: rgb(36 37 34 / 0.38);
+  --grid: rgb(36 37 34 / 0.05);
+  --grid-major: rgb(36 37 34 / 0.09);
+  --cta-bg: #242522;
+  --cta-ink: #f7f5f0;
+  --cta-bg-hover: #8a6540;
+  --plan-line: #242522;
+  --plan-thin: rgb(36 37 34 / 0.55);
+  --plan-poche: #242522;
+  --plan-dim: #8a6540;
+  --plan-room: rgb(164 124 82 / 0.14);
+  --model-face: rgb(247 245 240 / 0.92);
+  --model-cap: #242522;
+  --model-edge: rgb(36 37 34 / 0.55);
+}
+
+/* modo oscuro: mesa de dibujo técnico */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #141615;
+  --paper-2: #1b1d1b;
+  --concrete: #242724;
+  --ink: #f5f2eb;
+  --ink-2: #e4e0d7;
+  --muted: #a9a69e;
+  --bronze: #c9a47b;
+  --bronze-ink: #c9a47b;
+  --line: rgb(245 242 235 / 0.14);
+  --line-strong: rgb(245 242 235 / 0.34);
+  --grid: rgb(245 242 235 / 0.035);
+  --grid-major: rgb(245 242 235 / 0.07);
+  --cta-bg: #f5f2eb;
+  --cta-ink: #141615;
+  --cta-bg-hover: #c9a47b;
+  --plan-line: #ebe6da;
+  --plan-thin: rgb(235 230 218 / 0.5);
+  --plan-poche: #3a3d39;
+  --plan-dim: #c9a47b;
+  --plan-room: rgb(201 164 123 / 0.14);
+  --model-face: rgb(36 39 36 / 0.9);
+  --model-cap: #c9a47b;
+  --model-edge: rgb(235 230 218 / 0.5);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-concrete: var(--concrete);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-bronze: var(--bronze);
+  --color-bronze-ink: var(--bronze-ink);
+  --color-line: var(--line);
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@theme {
+  --breakpoint-xs: 23.4375rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section: clamp(5.5rem, 11vw, 10rem);
+  --header-h: 4.5rem;
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.3vw, 2.25rem);
+  --step-3: clamp(2.4rem, 1.55rem + 3.6vw, 4.5rem);
+  --step-4: clamp(2.75rem, 1rem + 4.8vw, 6rem);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--bronze);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: var(--section);
+  }
+
+  /* referencia técnica: numeraciones, rótulos de lámina */
+  .tech {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .h-section {
+    font-size: var(--step-3);
+  }
+
+  .lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.85rem 1.35rem;
+    border-radius: 2px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.3s var(--ease-out-quart),
+      color 0.3s var(--ease-out-quart),
+      border-color 0.3s var(--ease-out-quart);
+  }
+
+  .btn-primary {
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--cta-bg-hover);
+    color: var(--cta-ink);
+  }
+
+  .btn-line {
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+  }
+
+  .btn-line:hover {
+    border-color: var(--ink);
+  }
+
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.4s var(--ease-out-quart);
+  }
+
+  .link-line:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  /* superficie de papel técnico: es el lienzo del dibujo, no decoración */
+  .paper-grid {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      120px 120px,
+      24px 24px,
+      24px 24px;
+    background-position: -1px -1px;
+  }
+}
+
+/* revelado: el contenido es visible sin js; solo se oculta cuando el script toma el control */
+.js [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+}
+
+.js [data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}

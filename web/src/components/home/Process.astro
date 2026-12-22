@@ -1,0 +1,158 @@
+---
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import TechDrawing from '@/components/plan/TechDrawing.astro';
+import { processSteps } from '@/data/content';
+---
+
+<section id="proceso" class="section border-t border-line" aria-labelledby="proceso-title">
+  <div class="shell">
+    <SectionHeader
+      number="04"
+      name="Proceso"
+      id="proceso-title"
+      title="¿Cómo empezamos?"
+      intro="Cuatro pasos claros, para que sepas en todo momento en qué etapa está tu proyecto."
+    />
+
+    <div class="steps mt-16 md:mt-24" data-steps>
+      <svg class="pencil" viewBox="0 0 20 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pencil-base" d="M10 0C12 120 8 240 10.5 360S9 620 10 760 11 900 10 1000" />
+        <path
+          class="pencil-line"
+          pathLength="1"
+          d="M10 0C12 120 8 240 10.5 360S9 620 10 760 11 900 10 1000"
+          data-pencil
+        />
+      </svg>
+
+      <ol class="space-y-20 md:space-y-28">
+        {
+          processSteps.map((step) => (
+            <li class="step" data-reveal>
+              <span class="step-node" aria-hidden="true" />
+              <div class="step-text">
+                <p class="step-number" aria-hidden="true">{step.number}</p>
+                <h3 class="step-title">{step.title}</h3>
+                <p class="mt-3 max-w-md text-ink-2">{step.text}</p>
+              </div>
+              <div class="step-drawing">
+                <TechDrawing name={step.drawing} draw />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .pencil {
+    position: absolute;
+    left: 0.4rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1.25rem;
+    height: calc(100% - 1rem);
+    overflow: visible;
+  }
+
+  .pencil path {
+    fill: none;
+  }
+
+  /* non-scaling-stroke breaks pathLength dashes in chrome, so only the static base uses it */
+  .pencil-base {
+    stroke: var(--line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .pencil-line {
+    stroke: var(--bronze);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  :global(.js) .pencil-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: var(--draw, 0);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .step-node {
+    position: absolute;
+    left: -2.4rem;
+    top: 0.65rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 1px solid var(--bronze);
+    background: var(--paper);
+    transform: rotate(45deg);
+    transition: background-color 0.6s var(--ease-out-quart);
+  }
+
+  .step:global(.is-in) .step-node {
+    background: var(--bronze);
+  }
+
+  .step-number {
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 2rem + 2.4vw, 4rem);
+    line-height: 1;
+    color: var(--bronze-ink);
+    letter-spacing: -0.04em;
+  }
+
+  .step-title {
+    margin-top: 1rem;
+    font-size: var(--step-2);
+  }
+
+  .step-drawing {
+    max-width: 22rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 64rem) {
+    .steps {
+      padding-left: 0;
+    }
+
+    .pencil {
+      left: calc(100% / 12 * 0.5);
+    }
+
+    .step {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      column-gap: 2rem;
+    }
+
+    .step-node {
+      left: calc(100% / 12 * 0.5 + 0.2rem);
+    }
+
+    .step-text {
+      grid-column: 3 / span 5;
+    }
+
+    .step-drawing {
+      grid-column: 9 / span 4;
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://planosyproyectos.com.ar/sitemap-index.xml

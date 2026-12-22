@@ -1,0 +1,105 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { faq } from '@/data/content';
+import { whatsappUrl } from '@/data/site';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+---
+
+<section id="preguntas" class="section border-t border-line" aria-labelledby="preguntas-title">
+  <div class="shell grid gap-y-14 lg:grid-cols-12 lg:gap-x-8">
+    <div class="lg:col-span-4">
+      <p class="tech flex gap-3" data-reveal><span class="text-bronze-ink">{number}</span><span>Preguntas frecuentes</span></p>
+      <h2 id="preguntas-title" class="h-section mt-6 max-w-[12ch]" data-reveal>Lo que suelen preguntarme.</h2>
+      <p class="mt-6 max-w-sm text-muted" data-reveal>
+        ¿Tu duda no está acá?{" "}
+        <a href={whatsappUrl()} class="link-line text-ink" target="_blank" rel="noopener">Escribime por WhatsApp</a>.
+      </p>
+    </div>
+
+    <div class="faq lg:col-span-7 lg:col-start-6" data-faq>
+      {
+        faq.map((item) => (
+          <details class="faq-item" data-reveal>
+            <summary class="faq-q">
+              <span>{item.question}</span>
+              <Icon name="plus" size={22} class="faq-icon" />
+            </summary>
+            <div class="faq-a">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-q {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-q :global(.faq-icon) {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    color: var(--bronze-ink);
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+
+  .faq-item[open] :global(.faq-icon) {
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    max-width: 40rem;
+    padding-bottom: 1.75rem;
+    color: var(--ink-2);
+  }
+
+  /* apertura suave con interpolate-size donde exista; si no, abre al instante */
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.5s var(--ease-out-expo),
+        content-visibility 0.5s allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+    }
+  }
+</style>

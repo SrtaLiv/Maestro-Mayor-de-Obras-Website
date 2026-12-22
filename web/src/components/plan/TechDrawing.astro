@@ -1,0 +1,192 @@
+---
+// láminas técnicas pequeñas en trazo fino. heredan el color del contenedor (currentColor).
+export type DrawingName = 'plan' | 'municipal' | 'advice' | 'budget' | 'sketch' | 'survey' | 'delivery' | 'elevation';
+
+interface Props {
+  name: DrawingName;
+  class?: string;
+  draw?: boolean;
+}
+
+const { name, class: className, draw = false } = Astro.props;
+const rows = [0, 1, 2, 3, 4, 5];
+---
+
+<svg class:list={['tech-drawing', { 'is-drawable': draw }, className]} viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  {
+    name === 'plan' && (
+      <g>
+        <path pathLength="1" class="w" d="M60 50H260V190H60Z" />
+        <path pathLength="1" d="M150 50V120H60M150 120H190V190M190 120H260" />
+        <path pathLength="1" class="thin" d="M100 120A30 30 0 0 1 70 150M190 150A24 24 0 0 0 214 126" />
+        <path pathLength="1" class="thin" d="M60 30H260M60 24V36M150 24V36M260 24V36M40 50V190M34 50H46M34 190H46" />
+        <text x="105" y="26">7,60</text>
+        <text x="200" y="26">4,40</text>
+        <text x="20" y="124" transform="rotate(-90 20 124)">6,00</text>
+        <rect pathLength="1" class="thin" x="78" y="64" width="54" height="30" />
+        <rect pathLength="1" class="thin" x="205" y="140" width="40" height="40" />
+      </g>
+    )
+  }
+  {
+    name === 'municipal' && (
+      <g>
+        <rect pathLength="1" class="w" x="40" y="30" width="240" height="180" />
+        <path pathLength="1" d="M40 150H280M160 150V210M160 170H280M160 190H280M220 150V170" />
+        <path pathLength="1" class="thin" d="M60 50H150V130H60ZM60 90H150M105 50V130" />
+        <path pathLength="1" class="thin" d="M175 50H260M175 62H240M175 74H252M175 98H260M175 110H230M175 122H246" />
+        <circle pathLength="1" class="thin" cx="100" cy="180" r="18" />
+        <path pathLength="1" class="thin" d="M86 186L100 168L114 186" />
+        <text x="168" y="164">PLANO MUNICIPAL</text>
+        <text x="168" y="184">ESC 1:100</text>
+        <text x="168" y="204">LÁMINA 01/03</text>
+      </g>
+    )
+  }
+  {
+    name === 'advice' && (
+      <g>
+        <path pathLength="1" class="w" d="M120 200V80M150 200V80" />
+        <path pathLength="1" d="M90 200H180V222H90ZM100 70L160 48L250 70" />
+        <path pathLength="1" class="thin" d="M110 80H260M128 200V80M142 200V80" />
+        <path pathLength="1" class="thin" d="M30 200H300" />
+        <path pathLength="1" class="thin" d="M150 120H210M150 160H210M180 211H230M205 60H240" />
+        <circle pathLength="1" class="thin" cx="218" cy="120" r="9" />
+        <circle pathLength="1" class="thin" cx="218" cy="160" r="9" />
+        <circle pathLength="1" class="thin" cx="238" cy="211" r="9" />
+        <circle pathLength="1" class="thin" cx="248" cy="60" r="9" />
+        <text x="214" y="124">1</text>
+        <text x="214" y="164">2</text>
+        <text x="234" y="215">3</text>
+        <text x="244" y="64">4</text>
+        <text x="30" y="194">±0,00</text>
+      </g>
+    )
+  }
+  {
+    name === 'budget' && (
+      <g>
+        <rect pathLength="1" class="w" x="40" y="30" width="240" height="180" />
+        <path pathLength="1" d="M40 58H280M40 186H280M70 30V210M200 30V210M240 30V210" />
+        {rows.map((row) => (
+          <path pathLength="1" class="thin" d={`M78 ${78 + row * 18}H${150 + ((row * 37) % 40)}M208 ${78 + row * 18}H230M248 ${78 + row * 18}H272`} />
+        ))}
+        <text x="48" y="49">ÍTEM</text>
+        <text x="78" y="49">DESCRIPCIÓN</text>
+        <text x="206" y="49">CANT.</text>
+        <text x="78" y="202">TOTAL</text>
+      </g>
+    )
+  }
+  {
+    name === 'sketch' && (
+      <g>
+        <path
+          pathLength="1"
+          class="w"
+          d="M52 182C84 181 190 184 266 180M70 181C69 150 71 128 70 106C110 74 128 60 162 40C196 62 222 80 252 104C251 130 253 160 251 182"
+        />
+        <path pathLength="1" class="thin" d="M136 182C136 160 135 150 137 136C150 135 160 136 172 135C172 152 171 166 172 182M92 126C106 125 112 126 120 126C120 136 120 144 119 152C110 152 100 153 92 152ZM196 126C206 126 214 125 226 126C226 136 225 146 226 153C214 153 205 152 196 153Z" />
+        <path pathLength="1" class="thin" d="M40 206C86 203 140 208 180 204" />
+      </g>
+    )
+  }
+  {
+    name === 'survey' && (
+      <g>
+        <path pathLength="1" class="w" d="M70 60L250 52L262 196L60 190Z" />
+        <path pathLength="1" class="thin" d="M70 40L250 32M70 34V46M250 26V38M276 52L290 196M270 54L282 50M284 198L296 194" />
+        <path pathLength="1" d="M110 90H200V160H110Z" />
+        <path pathLength="1" class="thin" d="M110 90L70 60M200 90L250 52M200 160L262 196M110 160L60 190" />
+        <path pathLength="1" class="thin" d="M66 56L74 64M74 56L66 64M246 48L254 56M254 48L246 56M258 192L266 200M266 192L258 200M56 186L64 194M64 186L56 194" />
+        <text x="140" y="30">18,00</text>
+        <text x="290" y="128">30,00</text>
+      </g>
+    )
+  }
+  {
+    name === 'delivery' && (
+      <g>
+        <path pathLength="1" class="thin" d="M84 40H264V200" />
+        <path pathLength="1" class="thin" d="M72 50H252V210" />
+        <path pathLength="1" class="w" d="M60 60H220L240 80V220H60Z" />
+        <path pathLength="1" d="M220 60V80H240" />
+        <path pathLength="1" class="thin" d="M80 90H180V150H80ZM80 120H180M130 90V150" />
+        <path pathLength="1" class="thin" d="M80 170H220M80 200H160" />
+        <circle pathLength="1" class="thin" cx="198" cy="190" r="16" />
+        <path pathLength="1" class="thin" d="M190 190L196 196L208 182" />
+      </g>
+    )
+  }
+  {
+    name === 'elevation' && (
+      <g>
+        <path pathLength="1" class="thin" d="M10 200H310" />
+        <path pathLength="1" class="w" d="M40 200V100H170V200M170 200V70H285V200" />
+        <path pathLength="1" d="M30 100H180M160 70H295" />
+        <path pathLength="1" class="thin" d="M60 125H110V165H60ZM85 125V165M125 200V135H150V200M195 95H265V150H195ZM230 95V150M195 120H265" />
+        <path pathLength="1" class="thin" d="M300 200V70M294 200H306M294 100H306M294 70H306" />
+        <text x="250" y="216">±0,00</text>
+        <text x="236" y="64">+5,20</text>
+        <text x="8" y="96">+2,90</text>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .tech-drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .tech-drawing :global(path),
+  .tech-drawing :global(rect),
+  .tech-drawing :global(circle) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: square;
+  }
+
+  .tech-drawing :global(.w) {
+    stroke-width: 2.4;
+  }
+
+  .tech-drawing :global(.thin) {
+    stroke-width: 1;
+    opacity: 0.7;
+  }
+
+  .tech-drawing :global(text) {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    opacity: 0.8;
+  }
+
+  /* trazo progresivo cuando el contenedor entra en vista */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .is-drawable :global(:is(path, rect, circle)) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    :global(.js) .is-drawable :global(text) {
+      opacity: 0;
+      transition: opacity 0.8s 1s;
+    }
+
+    :global(.js .is-in) .is-drawable :global(:is(path, rect, circle)) {
+      stroke-dashoffset: 0;
+    }
+
+    :global(.js .is-in) .is-drawable :global(text) {
+      opacity: 0.8;
+    }
+  }
+</style>

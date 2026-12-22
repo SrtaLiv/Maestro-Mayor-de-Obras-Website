@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import { nav, site, whatsappUrl } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="shell grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <div class="md:col-span-5">
+      <Logo class="h-10 w-auto text-ink" />
+      <p class="mt-6 max-w-sm text-ink-2">
+        {site.person}<br />
+        {site.profession} · {site.location.city}
+      </p>
+    </div>
+
+    <nav class="md:col-span-3" aria-label="Pie de página">
+      <p class="tech mb-4">Secciones</p>
+      <ul class="space-y-2">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-ink-2 hover:text-ink">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/proyectos/" class="text-ink-2 hover:text-ink">Todos los proyectos</a></li>
+      </ul>
+    </nav>
+
+    <div class="md:col-span-4">
+      <p class="tech mb-4">Contacto</p>
+      <ul class="space-y-2 text-ink-2">
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener" class="hover:text-ink">WhatsApp {site.phone.display}</a></li>
+        <li><a href={`mailto:${site.email}`} class="break-all hover:text-ink">{site.email}</a></li>
+        {site.location.showStreet && <li>{site.location.street}, {site.location.city}</li>}
+        {
+          site.social.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener" class="hover:text-ink">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="shell flex flex-col gap-2 border-t border-line py-6 sm:flex-row sm:justify-between">
+    <p class="tech">© {year} {site.person} · {site.brand}</p>
+    <p class="tech">
+      Sitio por <a href={site.developer.href} target="_blank" rel="noopener" class="link-line text-ink-2">{site.developer.name}</a>
+    </p>
+  </div>
+</footer>

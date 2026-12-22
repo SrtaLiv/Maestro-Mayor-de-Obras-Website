@@ -1,0 +1,356 @@
+---
+import PlanDrawing from '@/components/plan/PlanDrawing.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { plan, walls } from '@/data/plan';
+import { site, whatsappUrl } from '@/data/site';
+
+const vb = plan.viewBox;
+const pct = (value: number, total: number) => `${((value / total) * 100).toFixed(4)}%`;
+const exteriorCount = walls.filter((wall) => wall.exterior).length;
+
+// cada muro de la planta se extruye con la misma geometría: dos caras largas y una tapa
+const model = walls.map((wall, index) => {
+  const horizontal = wall.w >= wall.h;
+  const order = wall.exterior ? index : index - exteriorCount;
+  const delay = wall.exterior ? order * 0.028 : 0.34 + order * 0.03;
+  return {
+    horizontal,
+    style: [
+      `left:${pct(wall.x - vb.x, vb.w)}`,
+      `top:${pct(wall.y - vb.y, vb.h)}`,
+      `width:${pct(wall.w, vb.w)}`,
+      `height:${pct(wall.h, vb.h)}`,
+      `--wd:${delay.toFixed(3)}`,
+    ].join(';'),
+  };
+});
+---
+
+<section id="inicio" class="hero paper-grid" data-hero aria-labelledby="hero-title">
+  <div class="hero-inner shell">
+    <div class="hero-copy">
+      <p class="signature">
+        <span class="font-semibold text-ink">{site.person}</span>
+        <span class="tech">{site.profession}</span>
+      </p>
+
+      <h1 id="hero-title" class="hero-title">
+        Todo empieza<br />con un trazo.
+      </h1>
+
+      <p class="lead mt-6 max-w-[26rem]">Planos y proyectos para darle forma a la casa que imaginás.</p>
+
+      <div class="mt-9 flex flex-wrap gap-3" data-hero-cta>
+        <a href={whatsappUrl()} class="btn btn-primary" target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={20} />
+          Consultar por WhatsApp
+        </a>
+        <a href="#proyectos" class="btn btn-line">Explorar proyectos</a>
+      </div>
+    </div>
+
+    <div class="hero-stage" data-stage>
+      <div class="plane-fit">
+        <div class="plane" data-plane>
+          <PlanDrawing />
+          <div class="model" aria-hidden="true">
+            {
+              model.map((wall) => (
+                <div class:list={['w3', wall.horizontal ? 'is-h' : 'is-v']} style={wall.style}>
+                  <i class="fa" />
+                  <i class="fb" />
+                  <i class="cap" />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="crosshair" aria-hidden="true" data-crosshair>
+        <span class="cross-x"></span>
+        <span class="cross-y"></span>
+        <span class="cross-label tech" data-crosshair-label></span>
+      </div>
+
+      <p class="stage-note tech">
+        <span data-stage-caption>Planta ilustrativa</span> · no corresponde a una obra realizada
+      </p>
+    </div>
+
+    <a href="#servicios" class="scroll-cue tech" data-scroll-cue>
+      <span class="scroll-line" aria-hidden="true"></span>
+      Del trazo al volumen
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    overflow: clip;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 5vh, 3rem));
+    padding-bottom: 4.5rem;
+  }
+
+  .signature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    margin-bottom: clamp(1.25rem, 3vh, 2rem);
+    padding-left: 1rem;
+    border-left: 1px solid var(--bronze);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .hero-title {
+    font-size: var(--step-4);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  .hero-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 2600px;
+    perspective-origin: 50% 30%;
+  }
+
+  .plane-fit {
+    width: 100%;
+    aspect-ratio: 1560 / 1170;
+  }
+
+  .plane {
+    --tilt: 0deg;
+    --spin: 0deg;
+    --zoom: 1;
+    --lift: 0%;
+    --rise: 0;
+    --labels: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    container-type: inline-size;
+    transform: translate3d(0, var(--lift), 0) rotateX(var(--tilt)) rotateZ(var(--spin)) scale(var(--zoom));
+    transform-style: preserve-3d;
+    transform-origin: 50% 55%;
+  }
+
+  .plane :global(.axes),
+  .plane :global(.dims),
+  .plane :global(.sheet-wrap),
+  .plane :global(.labels) {
+    transition: opacity 0.2s linear;
+    opacity: var(--labels);
+  }
+
+  .model {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+
+  .w3 {
+    --h: calc(260 / 1560 * 100cqw);
+    --r: clamp(0, calc((var(--rise) - var(--wd)) * 2.4), 1);
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+
+  .w3 i {
+    position: absolute;
+    display: block;
+    box-sizing: border-box;
+    opacity: min(1, calc(var(--r) * 30));
+  }
+
+  .fa,
+  .fb {
+    background: var(--model-face);
+    border: 1px solid var(--model-edge);
+  }
+
+  .cap {
+    inset: 0;
+    background: var(--model-cap);
+    transform: translateZ(calc(var(--h) * var(--r)));
+  }
+
+  .is-h .fa,
+  .is-h .fb {
+    left: 0;
+    width: 100%;
+    height: var(--h);
+    transform-origin: top;
+    transform: rotateX(90deg) scaleY(var(--r));
+  }
+
+  .is-h .fa {
+    top: 0;
+  }
+
+  .is-h .fb {
+    top: 100%;
+  }
+
+  .is-v .fa,
+  .is-v .fb {
+    top: 0;
+    height: 100%;
+    width: var(--h);
+    transform-origin: left;
+    transform: rotateY(-90deg) scaleX(var(--r));
+  }
+
+  .is-v .fa {
+    left: 0;
+  }
+
+  .is-v .fb {
+    left: 100%;
+  }
+
+  .crosshair {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-quart);
+  }
+
+  .crosshair[data-active] {
+    opacity: 1;
+  }
+
+  .cross-x,
+  .cross-y {
+    position: absolute;
+    background: var(--bronze);
+    opacity: 0.55;
+  }
+
+  .cross-x {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    transform: translateY(var(--cy, 0));
+  }
+
+  .cross-y {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    transform: translateX(var(--cx, 0));
+  }
+
+  .cross-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 0.2rem 0.45rem;
+    background: var(--paper);
+    color: var(--bronze-ink);
+    white-space: nowrap;
+    transform: translate(calc(var(--cx, 0) + 0.75rem), calc(var(--cy, 0) + 0.75rem));
+  }
+
+  .stage-note {
+    position: absolute;
+    right: 0;
+    bottom: -1.75rem;
+    text-align: right;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink-2);
+  }
+
+  .scroll-line {
+    position: relative;
+    width: 3rem;
+    height: 1px;
+    overflow: hidden;
+    background: var(--line-strong);
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    animation: cue 2.4s var(--ease-out-quart) infinite;
+  }
+
+  @keyframes cue {
+    0% {
+      transform: translateX(-100%);
+    }
+    60%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    .hero-stage {
+      margin-top: 0.5rem;
+    }
+
+    .stage-note {
+      position: static;
+      margin-top: 0.75rem;
+      text-align: left;
+    }
+
+    .scroll-cue {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      align-items: center;
+      gap: 3rem;
+      padding-bottom: 5rem;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+    }
+
+    .hero-stage {
+      height: calc(100svh - var(--header-h) - 6rem);
+    }
+
+    .plane-fit {
+      width: min(100%, calc((100svh - var(--header-h) - 7rem) * 1.333));
+    }
+  }
+</style>
