@@ -95,8 +95,7 @@ Las 33 fichas salen de la web anterior. Cambios hechos y dudas:
 
 ## 10. Publicación
 
-- [ ] **Autorización para reemplazar la web publicada**. La web actual (la SPA en React de la raíz del repo) sigue online y no se tocó. Hacer un backup de `public_html/` antes de subir `web/dist/`.
+- [ ] **Autorización para reemplazar la web publicada**. La web publicada en el hosting sigue siendo la versión anterior en React. Hacer un backup de `public_html/` antes de subir `dist/`.
 - [ ] **Certificado SSL activo** (el `.htaccess` fuerza https).
 - [ ] **Alta en Google Search Console** y envío del sitemap.
 - [ ] **Ficha de Google Business Profile**: si existe, enlazarla desde Ubicación y agregar `sameAs` en Schema.org.
-- [ ] **`DESIGN.md` de la raíz**: describe la web anterior ("El Cartel de Obra"). Cuando se publique la nueva, reemplazarlo por `web/DESIGN_SYSTEM.md` o archivarlo.

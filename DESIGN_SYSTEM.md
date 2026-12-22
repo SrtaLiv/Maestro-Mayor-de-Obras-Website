@@ -1,7 +1,5 @@
 # Sistema de diseño — Planos y Proyectos
 
-> Este documento describe el sitio nuevo en `web/`. El `DESIGN.md` de la raíz del repositorio documenta la web anterior en React ("El Cartel de Obra") y no aplica acá.
-
 ## Idea
 
 **"Todo empieza con un trazo."** El sitio se lee como una lámina técnica: papel, grafito, una línea bronce que marca lo importante. La narrativa va de la idea al trazo, del trazo al plano, del plano al proyecto y del proyecto a la vivienda.
